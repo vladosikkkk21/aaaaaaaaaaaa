@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7b7c5">
+<title>Для моей любимой ♡</title>
+<style>
+*{box-sizing:border-box}
+:root{--rose:#e8899c;--rose2:#f6bcc8;--ink:#3b2d2f;--muted:#806468;--paper:#fffaf7;--line:#efcfd4;--shadow:0 14px 40px rgba(103,48,61,.12)}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 12% 8%,#fff 0 8%,transparent 30%),radial-gradient(circle at 90% 15%,#ffdce4,transparent 34%),linear-gradient(145deg,#f9d8df,#fff3ed 50%,#f7d7df);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit}
+.app{max-width:980px;margin:auto;padding:16px 12px 36px}
+.decor{position:fixed;z-index:-1;color:#d97f92;opacity:.3;font-size:24px;animation:float 8s ease-in-out infinite}
+.d1{top:8%;left:4%}.d2{top:29%;right:4%;animation-delay:1s}.d3{bottom:13%;left:7%;animation-delay:2s}.d4{bottom:32%;right:6%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.screen{display:none;animation:in .35s ease}.screen.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,250,248,.9);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow);border-radius:26px}
+.hero{display:grid;grid-template-columns:1fr .92fr;gap:20px;padding:22px;align-items:center}
+.script{font-family:"Brush Script MT","Segoe Script",cursive}
+.eyebrow{font-size:28px;color:#71404b;margin:5px 0 20px}
+.hero h1{font-size:clamp(45px,7vw,76px);line-height:.92;font-weight:500;margin:0 0 22px}
+.hero h1 span{display:block;color:var(--rose);font-style:italic}
+.date{font-size:28px;margin-bottom:4px}.sub{font-family:Arial,sans-serif;color:var(--muted);font-size:14px;margin:0 0 22px}
+.hero-photo{position:relative}.hero-photo img{display:block;width:100%;height:420px;object-fit:cover;border-radius:23px;transform:rotate(1deg);box-shadow:0 12px 30px rgba(52,30,35,.18)}
+.note{position:absolute;bottom:-3px;left:7%;right:3%;padding:15px 20px;background:#fff1ea;border:1px solid #efd8d2;transform:rotate(-2deg);font-size:23px;line-height:1.1}
+.home-actions{margin-top:20px;display:grid;gap:10px}
+.menu-btn{width:100%;display:grid;grid-template-columns:68px 1fr 28px;align-items:center;text-align:left;padding:14px 18px;background:rgba(255,250,248,.9);border:1px solid #fff;border-radius:22px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);transition:.2s}
+.menu-btn:hover{transform:translateY(-2px)}.menu-icon{font-size:38px;text-align:center}.menu-title{font-size:24px;font-weight:bold}.menu-desc{font-family:Arial,sans-serif;color:var(--muted);font-size:13px;margin-top:4px}.arrow{font-size:30px;color:#5f4146}
+.section-head{display:flex;align-items:center;gap:12px;margin:8px 4px 14px}.back{border:0;background:rgba(255,255,255,.7);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:22px}.section-title{font-size:35px;font-weight:500}.section-title span{color:var(--rose)}
+.letter{padding:25px 24px;font-size:20px;line-height:1.45}.letter p{margin:0 0 15px}.sig{text-align:right;color:#bd6477;font-size:27px}
+.moments{display:grid;grid-template-columns:1fr 1fr;gap:16px}.moment{overflow:hidden}.moment img{width:100%;height:460px;display:block;object-fit:cover}.moment-body{padding:17px 19px 21px}.moment h3{font-size:27px;margin:0 0 8px}.moment p{font-family:Arial,sans-serif;font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tab{border:1px solid var(--line);background:#fff7f6;border-radius:17px;padding:12px 7px;cursor:pointer;color:#70404b;font:700 12px Arial}.tab.active{background:#efa0b0;color:white}
+.quiz{padding:20px}.meta{display:flex;justify-content:space-between;font:700 11px Arial;color:#98606c;text-transform:uppercase}.bar{height:5px;background:#f2d9dd;border-radius:10px;margin:10px 0 20px}.bar i{display:block;height:100%;width:16.6%;background:#dd7e92;border-radius:10px;transition:.2s}.q{min-height:110px;display:flex;align-items:center;font-size:29px;font-weight:bold;line-height:1.08}.answer{background:#fff0f2;border-radius:17px;padding:14px 16px;font-size:19px;line-height:1.35;margin:12px 0}.hidden{display:none!important}
+.primary,.secondary{width:100%;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;font:bold 14px Arial}.primary{background:#e88ea1;color:#fff}.secondary{background:#6f414b;color:#fff;margin-top:9px}
+.small-note{font:13px Arial;color:var(--muted);margin:8px 2px 15px}
+.final{padding:23px;text-align:center}.big-heart{font-size:70px;color:#e7889d}.final h2{font-size:38px;margin:5px 0 8px}.final p{font:14px Arial;line-height:1.55;color:var(--muted)}
+.final-letter{text-align:left;background:linear-gradient(145deg,#fff9f6,#fff0f3);padding:20px;border-radius:21px}.final-letter h2{font-size:35px;line-height:1.05}.final-letter p{font:20px Georgia;line-height:1.4;color:#4d383b}.final-letter .strong{font-weight:bold;color:#873e50}
+.gift-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}.gift{border:1px solid #e7c5cc;background:#fff8f5;border-radius:14px;padding:12px 5px;cursor:pointer;font:bold 11px Arial;color:#713b48}.gift.open{background:#eda2b2;color:white}.gift-box{margin-top:12px;padding:18px;border-radius:18px;background:#fff0f2;font-size:20px;line-height:1.35}
+.logic-wrap{padding:20px}.logic-q{font-size:25px;line-height:1.15;font-weight:bold;min-height:95px}.logic-input{width:100%;padding:14px;border-radius:14px;border:1px solid #e6cbd0;background:white;font:18px Arial;outline:none}.logic-btn{margin-top:9px}.logic-result{margin-top:12px;padding:14px;border-radius:15px;background:#fff0f2;font-size:18px;line-height:1.35}.score{font-size:28px;color:#8b4051;font-weight:bold}
+.puzzle{padding:20px}.puzzle h3{font-size:28px;margin:0 0 8px}.puzzle p{font:14px Arial;color:var(--muted);line-height:1.5}.puzzle .choice{display:grid;gap:8px;margin-top:14px}.choice button{border:1px solid #e6cbd0;background:#fff8f5;padding:12px;border-radius:14px;cursor:pointer;text-align:left}.choice button.correct{background:#dff1e3}.choice button.wrong{background:#ffe1e4}.tiny{font:12px Arial;color:#9a6870}
+footer{text-align:center;color:#95606c;font:19px "Brush Script MT","Segoe Script",cursive;margin-top:26px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:17px}.hero-photo img{height:370px}.note{font-size:20px}.moments{grid-template-columns:1fr}.moment img{height:430px}.menu-title{font-size:21px}.section-title{font-size:31px}.q{font-size:26px}.gift-grid{grid-template-columns:repeat(2,1fr)}.gift:last-child{grid-column:1/-1}.letter{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="decor d1">♡</div><div class="decor d2">✦</div><div class="decor d3">♡</div><div class="decor d4">✧</div>
+
+<main class="app">
+  <section id="home" class="screen active">
+    <div class="hero card">
+      <div>
+        <div class="eyebrow script">Для моей любимой ♡</div>
+        <h1>С нашей датой,<span>Моя Королева</span></h1>
+        <div class="date">29.08.2023 —</div>
+        <p class="sub">моя самая любимая и важная дата.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/couple.jpg" alt="Мы вместе" loading="eager">
+        <div class="note script">Спасибо, что ты есть.<br>Ты — моё всё ♡</div>
+      </div>
+    </div>
+    <div class="home-actions">
+      <button class="menu-btn" data-open="message"><div class="menu-icon">💌</div><div><div class="menu-title">Поздравление для тебя</div><div class="menu-desc">Мои слова, которые идут от сердца</div></div><div class="arrow">›</div></button>
+      <button class="menu-btn" data-open="moments"><div class="menu-icon">📷</div><div><div class="menu-title">Наши моменты</div><div class="menu-desc">Вспомним самые тёплые и важные</div></div><div class="arrow">›</div></button>
+      <button class="menu-btn" data-open="tasks"><div class="menu-icon">🎮</div><div><div class="menu-title">Задания для нас</div><div class="menu-desc">Романтичные, смешные и с подвохом</div></div><div class="arrow">›</div></button>
+      <button class="menu-btn" data-open="spicy"><div class="menu-icon">🌶️</div><div><div class="menu-title">Задания с огоньком</div><div class="menu-desc">Игривые задания 18+ без скуки</div></div><div class="arrow">›</div></button>
+      <button class="menu-btn" data-open="logic"><div class="menu-icon">🧠</div><div><div class="menu-title">Задание на логику</div><div class="menu-desc">Проверим, насколько ты внимательная</div></div><div class="arrow">›</div></button>
+      <button class="menu-btn" data-open="surprise"><div class="menu-icon">🎁</div><div><div class="menu-title">Финальный сюрприз</div><div class="menu-desc">То, что я приготовил специально для тебя</div></div><div class="arrow">›</div></button>
+    </div>
+    <footer>Начнём наш день? Я очень старался ♡</footer>
+  </section>
+
+  <section id="message" class="screen">
+    <div class="section-head"><button class="back" data-home>‹</button><div class="section-title">Поздравление <span>♡</span></div></div>
+    <article class="letter card">
+      <p>Моя любимая, моя бусинка, моя Королева и моя самая родная какулька ♡</p>
+      <p>29 августа 2023 года для меня стало началом чего-то очень большого и настоящего. С тех пор в моей жизни появилось моё любимое «мы».</p>
+      <p>Я люблю тебя целиком: твою улыбку, твой характер, твои приколы, твой взгляд, твою нежность и даже те моменты, когда ты специально выводишь меня из себя, а потом делаешь вид, что вообще ни при чём.</p>
+      <p>Ты умеешь одним взглядом снести мне крышу. Рядом с тобой у меня постоянно ощущение, будто я заново влюбляюсь. И да, иногда ты настолько прекрасна, что мой организм явно поддерживает моё мнение 😏</p>
+      <p>Любимая, я хочу ещё тысячи наших моментов: прогулок, смеха, обнимашек, поездок, глупостей и вечеров, когда нам хорошо просто потому, что мы вместе.</p>
+      <p>Спасибо тебе за то, что ты есть. Я очень тебя люблю, бусинка. И каждый раз, когда смотрю на тебя, думаю одно: «Как же мне повезло, что именно ты — моя девочка».</p>
+      <div class="sig script">Твой Владюшка ♡</div>
+    </article>
+  </section>
+
+  <section id="moments" class="screen">
+    <div class="section-head"><button class="back" data-home>‹</button><div class="section-title">Наши моменты <span>📷</span></div></div>
+    <div class="moments">
+      <article class="moment card"><img src="assets/forest.jpg" alt="Ты в лесу" loading="lazy"><div class="moment-body"><h3>Моя лесная какулька 🌿</h3><p>Вот вроде просто сидишь среди веточек и листьев, а я всё равно смотрю и думаю, какая ты у меня красивая. Даже в самых смешных моментах ты остаёшься моей любимой.</p></div></article>
+      <article class="moment card"><img src="assets/dress.jpg" alt="Ты в розовом платье" loading="lazy"><div class="moment-body"><h3>Моя Королева 👑</h3><p>А здесь ты выглядишь просто невероятно. Твоя красота реально сносит мне крышу: глазки, улыбка, фигура — всё это не даёт мне спокойно на тебя смотреть. Могу любоваться тобой сутками.</p></div></article>
+    </div>
+  </section>
+
+  <section id="tasks" class="screen">
+    <div class="section-head"><button class="back" data-home>‹</button><div class="section-title">Задания для нас <span>🎮</span></div></div>
+    <p class="small-note">27 вопросов: по 9 романтичных, смешных и с подвохом. Нажимай ответ — я приготовил свою версию ♡</p>
+    <div class="tabs">
+      <button class="tab active" data-cat="romantic">💗 Романтичные</button>
+      <button class="tab" data-cat="funny">😂 Смешные</button>
+      <button class="tab" data-cat="trick">😏 С подвохом</button>
+    </div>
+    <div class="quiz card">
+      <div class="meta"><span id="catName">Романтичные</span><span id="qCount">1 / 6</span></div>
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="q" id="qText"></div>
+      <button class="primary" id="showA">Показать мой ответ ♡</button>
+      <div class="answer hidden" id="aText"></div>
+      <button class="secondary" id="nextQ">Следующий вопрос →</button>
+    </div>
+  </section>
+
+  <section id="spicy" class="screen">
+    <div class="section-head"><button class="back" data-home>‹</button><div class="section-title">Задания с огоньком <span>🌶️</span></div></div>
+    <p class="small-note">Тут всё построено на флирте, смелости и вашем настроении. Главное правило — всё только по взаимному желанию ♡</p>
+    <div class="puzzle card" id="spicyCard">
+      <h3>Задание 1 — «Я готова»</h3>
+      <p>Напиши мне в реальной жизни или в чате фразу <b>«Я ГОТОВА»</b>, когда действительно захочешь перейти к вашему личному романтическому заданию. До этой фразы — только дразнилки и поцелуи. 😏</p>
+      <button class="primary" id="readyBtn">Я ГОТОВА ♡</button>
+      <div class="answer hidden" id="readyMsg">Вот теперь можно начинать ваш очень нежный и горячий вечер. Владюшка предупреждён и уже улыбается. ♡</div>
+    </div>
+    <div class="puzzle card" style="margin-top:12px">
+      <h3>Задание 2 — «Удовольствие»</h3>
+      <p>За сколько ты сможешь подарить своему Владюшке максимум улыбки, обнимашек и удовольствия? Ответ: <b>«ты сама уже знаешь что»</b> 😏</p>
+      <button class="primary" id="knowBtn">Ты сама уже знаешь что 😏</button>
+      <div class="answer hidden" id="knowMsg">Вот за это я тебя и люблю, какулька. Без лишних объяснений — мы понимаем друг друга с полуслова. ♡</div>
+    </div>
+    <div class="puzzle card" style="margin-top:12px">
+      <h3>Задание 3 — «Секретный уровень»</h3>
+      <p>Выбери одно: <b>поцелуи</b>, <b>долгие объятия</b> или <b>медленный массаж</b>. А Владюшка сам решит, как превратить выбранный вариант в самый приятный момент вечера.</p>
+      <div class="choice" id="spicyChoices"><button data-msg="Поцелуи — тогда сегодня я собираюсь украсть у тебя очень много поцелуев. 💋">💋 Поцелуи</button><button data-msg="Объятия — держу тебя крепко-крепко и никуда не отпускаю. ♡">🫂 Долгие объятия</button><button data-msg="Массаж — расслабляйся, моя Королева. Сегодня о тебе позаботятся. 👑">💆 Массаж</button></div>
+      <div class="answer hidden" id="spicyMsg"></div>
+    </div>
+    <div class="puzzle card" style="margin-top:12px">
+      <h3>Секретная кнопка «СЮДА» 😈</h3>
+      <p>Ты точно знаешь, что иногда одну кнопку нельзя нажимать всего один раз…</p>
+      <button class="primary" id="here1">СЮДА</button>
+      <div id="hereSteps" class="hidden">
+        <button class="secondary" id="here2">Бля, я же тебя просил… СЮДА 😏</button>
+        <button class="secondary hidden" id="here3">Господи, жук интересный. Ещё раз — СЮДА</button>
+        <button class="secondary hidden" id="here4">Ну всё, ещё одна кнопка… СЮДА 😂</button>
+        <button class="secondary hidden" id="here5">Последний раз. Честно. СЮДА ♡</button>
+        <div class="answer hidden" id="hereFinal">Любимая, тебя ждёт очень нежный массаж — от шеи к плечам, спине и ногам, медленно и с заботой. А дальше всё зависит только от твоего настроения и того, чего захочется нам обоим. ♡</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="logic" class="screen">
+    <div class="section-head"><button class="back" data-home>‹</button><div class="section-title">Задание на логику <span>🧠</span></div></div>
+    <div class="logic-wrap card">
+      <p class="small-note">Первый вопрос — шуточный вопрос по задумке Владюшки. Отвечай по очереди. После третьего вопроса узнаешь свой титул по версии строгой комиссии Владюшки 😈</p>
+      <div class="meta"><span id="logicCount">1 / 3</span><span>Логика</span></div>
+      <div class="q" id="logicQ" style="margin-top:12px"></div>
+      <input class="logic-input" id="logicInput" inputmode="numeric" placeholder="Твой ответ">
+      <button class="primary logic-btn" id="logicSubmit">Ответить</button>
+      <div class="logic-result hidden" id="logicFeedback"></div>
+    </div>
+  </section>
+
+  <section id="surprise" class="screen">
+    <div class="section-head"><button class="back" data-home>‹</button><div class="section-title">Финальный сюрприз <span>🎁</span></div></div>
+    <div class="final card">
+      <div id="surpriseLock">
+        <div class="big-heart">♡</div>
+        <h2>Готова, Моя Королева?</h2>
+        <p>Нажми, если готова открыть то, что я приготовил специально для тебя.</p>
+        <button class="primary" id="openSurprise">Нажми, если готова ♡</button>
+      </div>
+      <div id="surpriseOpen" class="hidden">
+        <article class="final-letter">
+          <div class="tiny">29.08.2023 → навсегда</div>
+          <h2>Моя Королева, я тебя обожаю.</h2>
+          <p>Ты мой воздух, моё спокойствие, мой хаос и моё самое любимое приключение одновременно.</p>
+          <p>Да, я иногда бываю дурачком, особенно когда мои шутки заходят куда-то совсем не туда 😅 Но за всеми этими приколами есть один очень серьёзный факт: я безумно тебя люблю, какулька.</p>
+          <p>Спасибо за каждый наш день, за каждый смех, за каждый взгляд и за то, что именно ты стала моей самой любимой частью жизни.</p>
+          <p>Я хочу ещё очень много наших дат, поездок, фотографий, глупостей, объятий и воспоминаний. Хочу однажды посмотреть назад и понять, сколько всего мы успели прожить вместе.</p>
+          <p class="strong">С нашей датой, любимая. Я выбираю тебя. Снова и снова. ♡</p>
+        </article>
+        <div style="margin-top:20px">
+          <h3 style="font-size:27px;margin:0">Пять подарков 🎁</h3>
+          <p class="small-note">Нажимай на каждый — подарок открывается отдельно.</p>
+          <div class="gift-grid" id="gifts"></div>
+          <div class="gift-box hidden" id="giftBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#f7b7c5');tg.setBackgroundColor('#fff4ef')}catch(e){}}
+
+const screens=[...document.querySelectorAll('.screen')];
+function openScreen(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(tg){try{tg.HapticFeedback.selectionChanged()}catch(e){}}}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openScreen(b.dataset.open)));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>openScreen('home')));
+
+const quiz={
+romantic:{name:'Романтичные',items:[
+['Назови 3 вещи, за которые ты любишь своего Владюшку.','Правильного ответа нет. Я люблю тебя таким, какой ты есть — со всеми твоими приколами, характером и тараканами. ♡'],
+['Какой наш момент ты бы хотела пережить ещё раз?','Любой, где мы вдвоём. Даже самый обычный день рядом с тобой для меня уже становится особенным.'],
+['Что выберешь: поцелуи, объятия или свидание-сюрприз?','Я подозреваю, что правильный ответ — всё сразу. Я тоже хочу всё сразу. 😌'],
+['Куда ты хотела бы отправиться со своим Владюшкой?','Туда, где мы сможем выключить всё вокруг и просто наслаждаться тем, что мы вместе.'],
+['Какое наше «маленькое» счастье ты никогда не хочешь потерять?','Наши приколы, разговоры, обнимашки и привычку быть друг для друга самым своим человеком.'],
+['Если бы наша история была фильмом, как бы называлась?','«Два дурачка и одна большая любовь». И я бы пересматривал его бесконечно. ♡'],
+['Хочешь сегодня устроить очень нежный и горячий вечер вдвоём? 😏','Правильного ответа нет — но Владюшка всё равно надеется на самое смелое «да». ♡'],
+['Что бы ты выбрала прямо сейчас: долгие объятия или поцелуй, который нельзя заканчивать первым?','Я бы выбрал и то, и другое. А потом ещё немного не отпускал бы тебя. 😌'],
+['Какой сюрприз от Владюшки ты бы хотела получить без предупреждения?','Тот, после которого ты скажешь: «Вот за это я его и люблю». А остальное я придумаю сам. 👑']
+]},
+funny:{name:'Смешные',items:[
+['Когда у Владюшки день рождения?','10.09.2005. Запомнила? 😌'],
+['Кому придётся тратиться на 10.09.2026?','Имениннику положено получать подарки, так что официально виноват Владюшка. Но можно проявить инициативу и удивить его первой. 😂'],
+['Ты точно любишь Владюшку? Прям точно-точно?','ДА! И ОЧЕНЬ! Иначе придётся пересдавать этот тест у комиссии из одного обиженного Владюшки. 😤'],
+['Кто первым начинает смеяться после серьёзного разговора?','Тот, у кого выдержка хуже. Подозреваю, что у нас обоих проблемы. 😂'],
+['Если Владюшка говорит «я на пять минут», сколько это?','Это загадочная единица времени. Иногда пять минут, иногда сорок. Учёные всё ещё исследуют.'],
+['Кто в нашей паре главный?','Конечно же, Королева. Но Владюшка оставляет за собой право иногда делать вид, что он тоже главный. 👑'],
+['Кто должен первым мириться после ссоры?','Тот, кто первым понял, что жить без другого дурачка вообще-то скучно. 😂'],
+['Если Владюшка съел последний кусочек вкусняшки, что он скажет?','«Я думал, ты не хочешь». Классика. Но потом всё равно поделится следующим. 😇'],
+['Кто сильнее: любовь или желание поспать?','Любовь. Но после тяжёлого дня они временно объединяются и требуют обнимашек под одеялом. 😂']
+]},
+trick:{name:'С подвохом',items:[
+['Кто красивее: ты или Владюшка?','Подвох! Мы оба красавчики, но ты всё равно моя Королева. 👑'],
+['Если Владюшка говорит «ничего не хочу», что это значит?','Что он, скорее всего, хочет объятий, внимания и чтобы его всё-таки пожалели. 😌'],
+['Что выберешь: неделю без телефона со мной или неделю без меня с телефоном?','Телефон можно пережить. Владюшку — категорически нет. 😏'],
+['Если я посмотрю на тебя слишком долго, что произойдёт?','У меня опять снесёт крышу. Ты уже знаешь, насколько сильно действуешь на меня. 😏'],
+['Если мы останемся вдвоём на весь вечер, чем всё начнётся?','С улыбки, объятий и поцелуев. А дальше — только если нам обоим хочется продолжения. ♡'],
+['Кто кого больше любит?','Я скажу, что я. Ты скажешь, что ты. И мы будем спорить до первой обнимашки.'],
+['Если Владюшка сказал «последний поцелуй», это точно последний?','Конечно нет. Это был стратегический манёвр, чтобы получить ещё один. 😏'],
+['Что опаснее: твой взгляд или улыбка?','Комбинация. По отдельности они уже сносят крышу, а вместе вообще запрещённый приём. 😂'],
+['Если я скажу «сюда», ты подойдёшь?','Если это твой Владюшка зовёт — подозреваю, что да. А дальше уже посмотрим, кто кого перехитрит. ♡']
+]}};
+let cat='romantic',qi=0,shown=false;
+const catName=document.getElementById('catName'),qCount=document.getElementById('qCount'),qBar=document.getElementById('qBar'),qText=document.getElementById('qText'),aText=document.getElementById('aText'),showA=document.getElementById('showA'),nextQ=document.getElementById('nextQ');
+function renderQ(){let d=quiz[cat],x=d.items[qi];catName.textContent=d.name;qCount.textContent=`${qi+1} / ${quiz[cat].items.length}`;qBar.style.width=`${(qi+1)/quiz[cat].items.length*100}%`;qText.textContent=x[0];aText.textContent=x[1];aText.classList.add('hidden');showA.textContent='Показать мой ответ ♡';shown=false}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');cat=t.dataset.cat;qi=0;renderQ()}));
+showA.addEventListener('click',()=>{shown=!shown;aText.classList.toggle('hidden',!shown);showA.textContent=shown?'Спрятать ответ ↑':'Показать мой ответ ♡'});
+nextQ.addEventListener('click',()=>{qi=(qi+1)%quiz[cat].items.length;renderQ()});renderQ();
+
+document.getElementById('readyBtn').onclick=()=>document.getElementById('readyMsg').classList.remove('hidden');
+document.getElementById('knowBtn').onclick=()=>document.getElementById('knowMsg').classList.remove('hidden');
+document.querySelectorAll('#spicyChoices button').forEach(b=>b.onclick=()=>{let e=document.getElementById('spicyMsg');e.textContent=b.dataset.msg;e.classList.remove('hidden')});
+
+const here1=document.getElementById('here1'),hereSteps=document.getElementById('hereSteps');
+const here2=document.getElementById('here2'),here3=document.getElementById('here3'),here4=document.getElementById('here4'),here5=document.getElementById('here5'),hereFinal=document.getElementById('hereFinal');
+here1.onclick=()=>{hereSteps.classList.remove('hidden');here1.textContent='Ты нажала… ну тогда СЮДА ещё раз 😈';};
+here2.onclick=()=>{here3.classList.remove('hidden');here2.textContent='Я предупреждал. СЮДА ещё раз 😏';};
+here3.onclick=()=>{here4.classList.remove('hidden');};
+here4.onclick=()=>{here5.classList.remove('hidden');};
+here5.onclick=()=>{hereFinal.classList.remove('hidden');here5.textContent='Ну всё, любимая ♡';};
+
+const logic=[
+['Мартышка съела двух мартышек из трёх. Сколько мартышек осталось?',['2','1','3'],0],
+['У тебя есть 3 конфеты. Ты отдала 1 подруге. Сколько осталось у тебя?',['1','2','3'],1],
+['У Владюшки было 5 сердечек. Он подарил тебе 2. Сколько сердечек осталось у него?',['2','3','4'],1]
+];
+let li=0,score=0,logicLocked=false;
+const logicQ=document.getElementById('logicQ'),logicInput=document.getElementById('logicInput'),logicFeedback=document.getElementById('logicFeedback'),logicCount=document.getElementById('logicCount');
+function renderLogic(){logicLocked=false;logicCount.textContent=`${li+1} / 3`;logicQ.textContent=logic[li][0];logicInput.value='';logicInput.focus();logicFeedback.classList.add('hidden')}
+function finishLogic(){let title=score===1?'Очень плохая девочка 😈 — тебе назначается строгий, но исключительно шуточный урок от Владюшки.':score===2?'Экзамен сдан частично 😏 — придётся сдавать дополнительный экзамен лично Владюшке.':'Отличница! 👑 — теперь сама можешь преподавать Владюшке урок логики.';
+logicFeedback.innerHTML=`<div class="score">${score} / 3</div><p>${title}</p><p>А теперь можно идти дальше к подаркам. ♡</p>`;logicFeedback.classList.remove('hidden')}
+document.getElementById('logicSubmit').onclick=()=>{if(logicLocked)return;let v=logicInput.value.trim();if(!v)return;logicLocked=true;let expected=logic[li][2];if(v===logic[li][1][expected])score++;logicFeedback.textContent=(v===logic[li][1][expected]?'Правильно! ♡':'Неправильно 😈');logicFeedback.classList.remove('hidden');setTimeout(()=>{li++;if(li<3)renderLogic();else finishLogic()},650)};
+renderLogic();
+
+document.getElementById('openSurprise').onclick=()=>{document.getElementById('surpriseLock').classList.add('hidden');document.getElementById('surpriseOpen').classList.remove('hidden')};
+const giftData=[
+['🎁 Подарок 1','Первый подарок — маленький знак того, как сильно я тебя люблю. Вручу тебе его лично со словами: «Это всё для моей любимой». ♡'],
+['🌹 Подарок 2','Второй подарок — потому что моя Королева заслуживает красивых сюрпризов просто так.'],
+['💌 Подарок 3','Третий подарок — за каждый наш момент, который я хочу сохранить в памяти навсегда.'],
+['✨ Подарок 4','Четвёртый подарок — чтобы сегодня у тебя появилась ещё одна причина улыбнуться.'],
+['👑 Подарок 5','Пятый подарок — самый главный: моё обещание продолжать выбирать тебя, заботиться о тебе и создавать наше «мы».']
+];
+const gifts=document.getElementById('gifts'),giftBox=document.getElementById('giftBox');
+giftData.forEach((g,i)=>{let b=document.createElement('button');b.className='gift';b.textContent=g[0];b.onclick=()=>{document.querySelectorAll('.gift').forEach(x=>x.classList.remove('open'));b.classList.add('open');giftBox.textContent=g[1];giftBox.classList.remove('hidden')};gifts.appendChild(b)});
+</script>
+</body>
+</html>
